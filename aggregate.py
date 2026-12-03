@@ -12,9 +12,9 @@ print(df.groupby("region")["revenue"].sum().reset_index())
 by_region = df.groupby("region").agg({"revenue": "sum", "order_id": "count"}).reset_index()
 by_region["aov"] = by_region["revenue"] / by_region["order_id"]
 
-print(by_region.sort_values("revenue", Ascending=False))
+print(by_region.sort_values("revenue", ascending=False))
 
-
+df['month'] = df['order_date'].dt.month
 
 
 plt.figure(figsize=(10,5))
@@ -41,7 +41,8 @@ plt.savefig("charts/q2_monthly.png", dpi=150)
 plt.show()
 
 print("---Exercise 3---")
-
+# This chart is skewed to the right, and a business analyst would have to choose median because it is less resistant to outliers and
+# more representative of the whole "population" because of that. 
 plt.figure(figsize=(8,5))
 sns.histplot(df["revenue"], bins=30, kde=True, color="#34d399")
 plt.title("Order Size Distribution")
@@ -54,8 +55,32 @@ print(f"Median order: ${df['revenue'].median():,.2f}")
 print(f"Mean order:   ${df['revenue'].mean():,.2f}")
 
 print("---Exercise 4---")
+# I chose this business category because knowing which products generated the most revenue is another 
+# important thing to know in a business context. 
+by_category = (
+    df.groupby("product_category")["revenue"]
+      .sum()
+      .sort_values(ascending=False)
+)
 
+plt.figure(figsize=(8,5))
 
+by_category.plot(
+    kind="bar",
+    color="#f59e0b"
+)
 
+plt.title("Total Revenue by Product Category")
+plt.xlabel("Product Category")
+plt.ylabel("Revenue ($)")
+plt.xticks(rotation=45)
+
+plt.tight_layout()
+plt.savefig("charts/q4_category_revenue.png", dpi=150)
+plt.show()
+
+print("Top category:",
+      by_category.index[0],
+      f"${by_category.iloc[0]:,.0f}")
 
 
