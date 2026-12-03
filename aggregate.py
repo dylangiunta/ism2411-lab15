@@ -1,4 +1,10 @@
 # Self Reflection Questions
+# 1. Yes. Someone could look at the charts and state the key finding quickly.
+# 2. So for Q1, The south region drove revenue 655,000 in revenue, which was 28% greater than average. 
+# For Q2 Month 8 generated about $240,000 in revenue, which was about 40% higher than the average month. 
+# For Q3 The median order value was $145.49. The distribution is skewed to the right, indicating that most orders were small and only a few orders had very high revenue.
+# 3. What was difficult in this lab was updating the varibles before using plt. commands to create the chart. Still somewhat iffy on those. 
+
 
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -8,11 +14,8 @@ print("---Exercise 1---")
 df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
 print(df.groupby("region")["revenue"].sum().reset_index())
 
-
-by_region = df.groupby("region").agg({"revenue": "sum", "order_id": "count"}).reset_index()
+by_region = df.groupby("region").agg({"revenue": "sum", "order_id": "count"}).reset_index().sort_values("revenue", ascending=False)
 by_region["aov"] = by_region["revenue"] / by_region["order_id"]
-
-print(by_region.sort_values("revenue", ascending=False))
 
 df['month'] = df['order_date'].dt.month
 
