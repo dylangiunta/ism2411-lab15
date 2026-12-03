@@ -16,9 +16,17 @@ print(by_region.sort_values("revenue", ascending=False))
 
 df['month'] = df['order_date'].dt.month
 
-
+# The difference between the matplot and the seaborn version is that seaborn is sharper visually, and makes 
+# statistical analysis easier to create.
 plt.figure(figsize=(10,5))
-plt.bar(by_region["region"], by_region["revenue"], color="#fbbf24")
+sns.barplot(
+    data=by_region,
+    x="region",
+    y="revenue",
+    hue="region",
+    palette="viridis",
+    legend=False
+)
 plt.title("Total Revenue by Region")
 plt.ylabel("Revenue ($)")
 plt.tight_layout()
@@ -83,4 +91,26 @@ print("Top category:",
       by_category.index[0],
       f"${by_category.iloc[0]:,.0f}")
 
+print("---Exercise 5---")
+print(" Exercise 5 comment is up with exercise 1 where I changed it to seaborn")
 
+print("---Exercise 6---")
+
+region_stats = df.groupby("region").agg({
+    "revenue": ["sum", "count"]
+})
+
+region_stats.columns = ["total_revenue", "order_count"]
+
+region_stats["avg_order_value"] = (
+    region_stats["total_revenue"] /
+    region_stats["order_count"]
+)
+
+print(region_stats)
+
+most_orders = region_stats["order_count"].idxmax()
+highest_avg = region_stats["avg_order_value"].idxmax()
+
+print("\nRegion with most orders:", most_orders)
+print("Region with highest average order value:", highest_avg)
